@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>הממונה על הליכי חדלות פירעון ושיקום כלכלי · סיכום 2025</title>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root{
+  --ink:#0A3D4E;
+  --teal:#1C8BA3;
+  --teal-soft:#8CCBD9;
+  --mist:#E4F1F5;
+  --paper:#F8FBFC;
+  --amber:#E9A23B;
+  --amber-deep:#B7731A;
+  --text:#163842;
+  --muted:#5A7580;
+  --line:#C9DEE4;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;font-family:"Heebo",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:var(--paper);color:var(--text);line-height:1.6;font-size:17px}
+a{color:var(--teal)}
+h1,h2,h3{margin:0;line-height:1.15;color:var(--ink)}
+h1{font-size:clamp(34px,5.2vw,64px);font-weight:900;letter-spacing:-.01em}
+h2{font-size:clamp(26px,3.4vw,40px);font-weight:900}
+h3{font-size:20px;font-weight:700}
+p{margin:0 0 1em}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+section{padding:88px 0}
+section + section{border-top:1px solid var(--line)}
+.lead{font-size:20px;max-width:60ch;color:var(--muted);font-weight:300}
+.lead strong{color:var(--ink);font-weight:700}
+.num{font-variant-numeric:tabular-nums;font-weight:900;color:var(--ink)}
+button{font-family:inherit;font-size:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:rgba(248,251,252,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
+nav .brand{font-weight:900;color:var(--ink);text-decoration:none;font-size:16px}
+nav .brand span{color:var(--teal);font-weight:400}
+nav ul{list-style:none;display:flex;gap:22px;margin:0;padding:0}
+nav ul a{text-decoration:none;color:var(--muted);font-size:15px}
+nav ul a:hover{color:var(--ink)}
+@media (max-width:820px){nav ul{display:none}}
+
+/* hero */
+.hero{padding:64px 0 48px;border-top:0}
+.hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center}
+@media (max-width:900px){.hero-grid{grid-template-columns:1fr}}
+.hero .eyebrow{color:var(--teal);font-weight:500;margin-bottom:14px}
+.hero h1 em{font-style:normal;color:var(--teal)}
+.dots{position:relative;background:#fff;border:1px solid var(--line);border-radius:6px;padding:18px}
+.dots canvas{width:100%;display:block}
+.dots .cap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:12px;font-size:14px;color:var(--muted)}
+.dot-key{display:inline-flex;align-items:center;gap:6px}
+.dot-key i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:#fff;padding:6px 10px;border-radius:4px;font-size:13px;display:none;white-space:nowrap}
+.hero-facts{display:flex;gap:32px;flex-wrap:wrap;margin-top:32px}
+.hero-facts div{border-right:3px solid var(--teal);padding-right:14px}
+.hero-facts .num{font-size:32px;display:block;line-height:1.1}
+.hero-facts small{color:var(--muted)}
+
+/* story strip */
+.strip{background:var(--ink);color:#fff;padding:56px 0}
+.strip .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+@media (max-width:820px){.strip .wrap{grid-template-columns:1fr}}
+.strip h3{color:var(--teal-soft);font-weight:500;font-size:16px;margin-bottom:8px}
+.strip .big{font-size:42px;font-weight:900;line-height:1;color:#fff;margin-bottom:8px}
+.strip .big b{color:var(--amber)}
+.strip p{color:#CFE5EC;font-size:15px;margin:0}
+.live{font-variant-numeric:tabular-nums}
+
+/* journey */
+.journey{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:40px;counter-reset:st}
+@media (max-width:820px){.journey{grid-template-columns:1fr}}
+.stage{background:none;border:0;border-top:4px solid var(--line);text-align:right;padding:16px 12px 16px 0;transition:border-color .2s}
+.stage:hover,.stage[aria-expanded="true"]{border-top-color:var(--teal)}
+.stage:last-child{border-top-color:var(--amber)}
+.stage:last-child:hover,.stage:last-child[aria-expanded="true"]{border-top-color:var(--amber-deep)}
+.stage .when{font-size:13px;color:var(--muted)}
+.stage .what{font-weight:700;color:var(--ink);font-size:18px;display:block}
+.stage-detail{margin-top:22px;background:var(--mist);padding:24px 28px;border-radius:6px;min-height:120px;display:flex;gap:28px;align-items:center;flex-wrap:wrap}
+.stage-detail .num{font-size:44px;line-height:1}
+.stage-detail p{margin:0;max-width:50ch}
+
+/* charts */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:28px 0 20px}
+.tabs button{background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 18px;color:var(--muted)}
+.tabs button[aria-selected="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.panel{display:none}
+.panel.on{display:block}
+.chart-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+@media (max-width:820px){.chart-grid{grid-template-columns:1fr}}
+.chart{background:#fff;border:1px solid var(--line);border-radius:6px;padding:20px 20px 12px}
+.chart h3{font-size:17px;margin-bottom:4px}
+.chart .note{font-size:14px;color:var(--muted);margin-bottom:12px}
+.chart .cv{position:relative;height:280px}
+.chart.wide{grid-column:1/-1}
+.chart.wide .cv{height:300px}
+
+/* districts */
+.dist{display:grid;grid-template-columns:260px 1fr;gap:36px;margin-top:36px}
+@media (max-width:820px){.dist{grid-template-columns:1fr}}
+.dist-list{display:flex;flex-direction:column;gap:6px}
+.dist-list button{text-align:right;background:#fff;border:1px solid var(--line);border-radius:6px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center}
+.dist-list button[aria-pressed="true"]{border-color:var(--teal);background:var(--mist)}
+.dist-list button .share{font-size:13px;color:var(--muted)}
+.dist-card{background:#fff;border:1px solid var(--line);border-radius:6px;padding:28px}
+.dist-card h3{font-size:28px;font-weight:900}
+.dist-card .addr{color:var(--muted);font-size:15px;margin-bottom:22px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:22px 16px}
+@media (max-width:600px){.kpis{grid-template-columns:1fr 1fr}}
+.kpis .num{font-size:28px;display:block;line-height:1.1}
+.kpis small{color:var(--muted);font-size:14px}
+.bar{height:8px;background:var(--mist);border-radius:4px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--teal);width:0;transition:width .5s}
+
+/* game */
+.game{display:grid;grid-template-columns:1fr 1fr;gap:36px;margin-top:36px}
+@media (max-width:900px){.game{grid-template-columns:1fr}}
+.qbox{background:#fff;border:1px solid var(--line);border-radius:6px;padding:28px}
+.qbox .q{font-weight:700;color:var(--ink);font-size:20px;margin-bottom:6px}
+.qbox .ctx{color:var(--muted);font-size:15px;margin-bottom:18px}
+input[type=range]{width:100%;accent-color:var(--teal)}
+.guess{display:flex;justify-content:space-between;align-items:baseline;margin:8px 0 18px}
+.guess .num{font-size:36px}
+.btn{background:var(--ink);color:#fff;border:0;border-radius:6px;padding:12px 22px;font-weight:700}
+.btn.sec{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn.amber{background:var(--amber);color:var(--ink)}
+.result{margin-top:18px;padding:16px 18px;border-radius:6px;background:var(--mist);display:none}
+.result.on{display:block}
+.result .num{font-size:30px}
+.score{font-size:15px;color:var(--muted);margin-top:14px}
+.sim label{display:block;font-weight:500;margin:14px 0 6px}
+.sim select,.sim input[type=number]{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:6px;font-family:inherit;font-size:16px;background:#fff}
+.sim-out{margin-top:20px;border-right:4px solid var(--amber);padding:6px 16px 6px 0;display:none}
+.sim-out.on{display:block}
+.sim-out .path{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.sim-out .path span{background:var(--mist);border-radius:4px;padding:5px 10px;font-size:14px}
+.sim-out .path span.gold{background:#FBEBCF}
+
+/* integrity funnel */
+.funnel{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:36px}
+@media (max-width:820px){.funnel{grid-template-columns:1fr 1fr}}
+.funnel div{background:#fff;border:1px solid var(--line);border-radius:6px;padding:18px 16px}
+.funnel .num{font-size:34px;display:block}
+.funnel small{color:var(--muted);font-size:14px}
+.funnel div:last-child{background:var(--ink);border-color:var(--ink)}
+.funnel div:last-child .num{color:#fff}
+.funnel div:last-child small{color:#CFE5EC}
+
+/* people */
+.people{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center;margin-top:24px}
+@media (max-width:820px){.people{grid-template-columns:1fr}}
+.pgrid{display:grid;grid-template-columns:repeat(27,1fr);gap:4px}
+.pgrid i{aspect-ratio:1;border-radius:50%;background:var(--teal);display:block}
+.pgrid i.m{background:var(--ink)}
+.pgrid i.open{background:transparent;border:1.5px dashed var(--teal-soft)}
+
+/* connect */
+.connect{background:var(--mist)}
+.connect .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:48px}
+@media (max-width:820px){.connect .wrap{grid-template-columns:1fr}}
+.connect ul{list-style:none;padding:0;margin:0 0 20px}
+.connect li{padding:10px 0;border-bottom:1px solid var(--line);display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap}
+.share-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:6px;font-size:15px;display:none}
+footer{padding:28px 0;font-size:14px;color:var(--muted)}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top">הממונה על הליכי חדלות פירעון <span>· סיכום 2025</span></a>
+    <ul>
+      <li><a href="#journey">המסע</a></li>
+      <li><a href="#data">הנתונים</a></li>
+      <li><a href="#districts">המחוזות</a></li>
+      <li><a href="#play">משחקים</a></li>
+      <li><a href="#integrity">יושרה</a></li>
+      <li><a href="#connect">התחברו</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">משרד המשפטים · סיכום פעילות שנת 2025</div>
+      <h1>מאחורי כל נקודה יש אדם שמתחיל <em>מחדש</em>.</h1>
+      <p class="lead" style="margin-top:18px">56,878 הליכים של יחידים פעילים אצל הממונה. השנה, <strong>8,665</strong> מהם הגיעו לסוף הדרך וקיבלו הפטר – שחרור מחובות ופתח לחיים כלכליים חדשים.</p>
+      <div class="hero-facts">
+        <div><span class="num" data-count="15113">0</span><small>צווי פתיחת הליכים שנתן הממונה</small></div>
+        <div><span class="num" data-count="1463" data-suffix=" מ' ₪">0</span><small>הועברו לנושים ולחשבונות נאמנות</small></div>
+        <div><span class="num" data-count="2299">0</span><small>אנשים הופנו להכשרה כלכלית</small></div>
+      </div>
+    </div>
+    <div class="dots" id="dotbox">
+      <canvas id="dots" height="360"></canvas>
+      <div class="tip" id="tip"></div>
+      <div class="cap">
+        <span class="dot-key"><i style="background:#8CCBD9"></i> הליך פעיל (כל נקודה = 50 אנשים)</span>
+        <span class="dot-key"><i style="background:#E9A23B"></i> הפטר שניתן ב-2025</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STORY STRIP -->
+<div class="strip">
+  <div class="wrap">
+    <div>
+      <h3>קצב העבודה</h3>
+      <div class="big">כל <b>35</b> דקות</div>
+      <p>נפתח הליך חדלות פירעון חדש ליחיד. מאז שפתחתם את הדף עברו <span class="live" id="secs">0</span> שניות.</p>
+    </div>
+    <div>
+      <h3>כסף שחזר למחזור</h3>
+      <div class="big"><b>990</b> מיליון ₪</div>
+      <p>חולקו כדיבידנד לנושים בהליכי יחידים – ועכשיו בהעברה ישירה, בלי שיקים. זמן טיפול בהוראת תשלום ירד מ-6 חודשים ל-14 יום.</p>
+    </div>
+    <div>
+      <h3>שיקום, לא רק גבייה</h3>
+      <div class="big">פי <b>3</b></div>
+      <p>יותר אנשים הופנו להכשרה כלכלית לעומת 2023 (753 → 2,299). המטרה: שהיציאה מהחוב תהיה גם יציאה מהמעגל.</p>
+    </div>
+  </div>
+</div>
+
+<!-- JOURNEY -->
+<section id="journey">
+  <div class="wrap">
+    <h2>המסע של תיק אחד</h2>
+    <p class="lead">מה קורה מהרגע שאדם מגיש בקשה ועד שהוא יוצא לחופשי? לחצו על כל שלב.</p>
+    <div class="journey" id="journey-steps">
+      <button class="stage" data-i="0" aria-expanded="true"><span class="when">יום 0</span><span class="what">הגשת בקשה</span></button>
+      <button class="stage" data-i="1"><span class="when">עד 30 יום</span><span class="what">צו פתיחת הליכים</span></button>
+      <button class="stage" data-i="2"><span class="when">9 חודשים</span><span class="what">דוח ממצאי בדיקה</span></button>
+      <button class="stage" data-i="3"><span class="when">12 חודשים</span><span class="what">צו שיקום כלכלי</span></button>
+      <button class="stage" data-i="4"><span class="when">עד 3 שנים</span><span class="what">הפטר</span></button>
+    </div>
+    <div class="stage-detail" id="stage-detail"></div>
+  </div>
+</section>
+
+<!-- DATA -->
+<section id="data">
+  <div class="wrap">
+    <h2>הנתונים, שנה מול שנה</h2>
+    <p class="lead">שלוש שנים של פעילות, בארבעה מבטים.</p>
+    <div class="tabs" role="tablist">
+      <button role="tab" aria-selected="true" data-p="p-ind">יחידים</button>
+      <button role="tab" aria-selected="false" data-p="p-corp">תאגידים</button>
+      <button role="tab" aria-selected="false" data-p="p-money">כסף</button>
+      <button role="tab" aria-selected="false" data-p="p-service">שירות</button>
+    </div>
+
+    <div class="panel on" id="p-ind">
+      <div class="chart-grid">
+        <div class="chart"><h3>בקשות מול צווים</h3><div class="note">בקשות יחיד ונושה לצו פתיחת הליכים, וצווים שניתנו</div><div class="cv"><canvas id="c1"></canvas></div></div>
+        <div class="chart"><h3>איך הליכים נסגרים</h3><div class="note">הפטר לעומת ביטול – רוב הסיומים הם הצלחה</div><div class="cv"><canvas id="c2"></canvas></div></div>
+        <div class="chart wide"><h3>כמה חייבים? התפלגות חובות מוצהרים בבקשות 2025</h3><div class="note">כ-83% מהבקשות – עד מיליון ₪. חדלות פירעון היא בעיקר סיפור של משקי בית, לא של טייקונים.</div><div class="cv"><canvas id="c3"></canvas></div></div>
+      </div>
+    </div>
+
+    <div class="panel" id="p-corp">
+      <div class="chart-grid">
+        <div class="chart"><h3>הליכי תאגידים פעילים</h3><div class="note">ירידה ב-2025 בעקבות מבצעי סגירת הליכים</div><div class="cv"><canvas id="c4"></canvas></div></div>
+        <div class="chart"><h3>פירוק או הפעלה לשיקום</h3><div class="note">הליכים שבהם הורה בית המשפט על פירוק לעומת הפעלת התאגיד לשם שיקום</div><div class="cv"><canvas id="c5"></canvas></div></div>
+      </div>
+    </div>
+
+    <div class="panel" id="p-money">
+      <div class="chart-grid">
+        <div class="chart"><h3>שווי הקרנות המנוהלות</h3><div class="note">במיליארדי ₪ – כספי חייבים ותאגידים באפוטרופוס הכללי</div><div class="cv"><canvas id="c6"></canvas></div></div>
+        <div class="chart"><h3>תביעות חוב שהוגשו ב-2025</h3><div class="note">178,538 תביעות בסכום כולל של כ-45.9 מיליארד ₪</div><div class="cv"><canvas id="c7"></canvas></div></div>
+      </div>
+    </div>
+
+    <div class="panel" id="p-service">
+      <div class="chart-grid">
+        <div class="chart wide"><h3>שיחות למוקד 5067* לפי חודש</h3><div class="note">50,589 שיחות בשנה. שימו לב לזינוק ביולי.</div><div class="cv"><canvas id="c8"></canvas></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DISTRICTS -->
+<section id="districts">
+  <div class="wrap">
+    <h2>ארבעה מחוזות, ארבע תמונות</h2>
+    <p class="lead">בחרו מחוז וראו איך נראית השנה שלו.</p>
+    <div class="dist">
+      <div class="dist-list" id="dist-list"></div>
+      <div class="dist-card" id="dist-card"></div>
+    </div>
+  </div>
+</section>
+
+<!-- PLAY -->
+<section id="play">
+  <div class="wrap">
+    <h2>נסו בעצמכם</h2>
+    <p class="lead">שני משחקים קצרים: אחד בודק כמה אתם יודעים, השני מראה מה קורה במצב שלכם.</p>
+    <div class="game">
+      <div class="qbox" id="quiz">
+        <div class="q" id="q-text"></div>
+        <div class="ctx" id="q-ctx"></div>
+        <input type="range" id="q-range" min="0" max="100" value="50" aria-label="הניחוש שלכם">
+        <div class="guess"><span>הניחוש שלי</span><span class="num" id="q-val">0</span></div>
+        <button class="btn" id="q-btn">בדקו</button>
+        <div class="result" id="q-res"></div>
+        <div class="score" id="q-score"></div>
+      </div>
+      <div class="qbox sim">
+        <div class="q">המסלול שלי</div>
+        <div class="ctx">כלי המחשה בלבד – לא ייעוץ משפטי. הנתונים מבוססים על סיכום 2025.</div>
+        <label for="s-who">מי אני?</label>
+        <select id="s-who"><option value="debtor">יחיד עם חובות</option><option value="creditor">נושה שחייבים לי</option><option value="corp">תאגיד בקשיים</option></select>
+        <label for="s-debt">סכום החוב הכולל (₪)</label>
+        <input type="number" id="s-debt" value="350000" step="10000" min="0">
+        <label for="s-dist">מחוז</label>
+        <select id="s-dist"><option>חיפה והצפון</option><option>תל אביב והמרכז</option><option>ירושלים</option><option>באר שבע והדרום</option></select>
+        <div style="margin-top:18px"><button class="btn amber" id="s-btn">הראו לי את המסלול</button></div>
+        <div class="sim-out" id="s-out"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INTEGRITY -->
+<section id="integrity">
+  <div class="wrap">
+    <h2>הליך הוגן צריך שומרים</h2>
+    <p class="lead">היחידה הארצית לחקירות מרתיעה מפני ניצול לרעה של ההליך. 107 ידיעות מודיעיניות התקבלו ב-2025 – 38% מהן ממשטרת ישראל.</p>
+    <div class="funnel">
+      <div><span class="num">13</span><small>תיקי חקירה חדשים</small></div>
+      <div><span class="num">38</span><small>בשלבי חקירה גלויה או סמויה</small></div>
+      <div><span class="num">25</span><small>הועברו לפרקליטות להחלטה</small></div>
+      <div><span class="num">13</span><small>כתבי אישום שהוגשו השנה</small></div>
+      <div><span class="num">26</span><small>תיקים מתנהלים בבתי המשפט</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- PEOPLE -->
+<section id="people">
+  <div class="wrap">
+    <h2>מי עושה את זה</h2>
+    <div class="people">
+      <div>
+        <p class="lead">243 משרות בארבעה מחוזות ובשלוחה חדשה בצפון. <strong>69% נשים</strong>, 97 משפטנים, 13 כלכלנים, 19 מתמחים ו-16 בני ובנות שירות לאומי. 23 משרות עוד מחכות למי שיאייש אותן.</p>
+        <p style="color:var(--muted);font-size:15px">כל עיגול = משרה אחת. כהה: גברים. בהיר: נשים. מקווקו: משרה פנויה.</p>
+      </div>
+      <div class="pgrid" id="pgrid" aria-hidden="true"></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONNECT -->
+<section class="connect" id="connect">
+  <div class="wrap">
+    <div>
+      <h2>התחברו</h2>
+      <p class="lead" style="margin-top:12px">אם אתם חייבים, נושים, נאמנים או פשוט סקרנים – יש לכם דרך אלינו.</p>
+      <ul>
+        <li><span>מוקד חדלות פירעון</span><b>5067* · א'–ה' 8:30–16:00</b></li>
+        <li><span>אתר הממונה</span><a href="https://www.gov.il/he/departments/insolvency-and-financial-rehabilitation-procedures/govil-landing-page" target="_blank" rel="noopener">gov.il</a></li>
+        <li><span>פניות ציבור</span><a href="https://www.gov.il/he/pages/agor_public_inquiries-1" target="_blank" rel="noopener">טופס פנייה</a></li>
+        <li><span>הנהלה</span><span>שדרות וולפסון 2, קריית הממשלה, ירושלים</span></li>
+      </ul>
+      <div class="share-row">
+        <button class="btn sec" id="share-wa">שתפו בוואטסאפ</button>
+        <button class="btn sec" id="share-copy">העתיקו קישור</button>
+        <button class="btn sec" id="share-num">העתיקו מספר לשיתוף</button>
+      </div>
+    </div>
+    <div>
+      <h3>מה תרצו לראות בדוח הבא?</h3>
+      <p style="color:var(--muted);font-size:15px">הצביעו – התוצאה נשמרת רק במסך שלכם.</p>
+      <div id="poll"></div>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap">משרד המשפטים · הממונה על הליכי חדלות פירעון ושיקום כלכלי · הנתונים מתוך סיכום פעילות שנת 2025. עיצוב קונספט.</div></footer>
+<div class="toast" id="toast"></div>
+
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fmt = n => n.toLocaleString('he-IL');
+
+/* ---------- hero counters ---------- */
+document.querySelectorAll('[data-count]').forEach(el=>{
+  const target=+el.dataset.count, suf=el.dataset.suffix||'';
+  if(reduce){el.textContent=fmt(target)+suf;return;}
+  const t0=performance.now();
+  (function step(t){const p=Math.min(1,(t-t0)/1400);const e=1-Math.pow(1-p,3);el.textContent=fmt(Math.round(target*e))+suf;if(p<1)requestAnimationFrame(step);})(t0);
+});
+
+/* ---------- dot field ---------- */
+(function(){
+  const cv=document.getElementById('dots'), box=document.getElementById('dotbox'), tip=document.getElementById('tip');
+  const ctx=cv.getContext('2d');
+  const ACTIVE=56878, DISCH=8665, PER=50;
+  const nA=Math.round(ACTIVE/PER), nD=Math.round(DISCH/PER);
+  let dots=[];
+  function layout(){
+    const W=cv.clientWidth, cols=Math.floor(W/11), rows=Math.ceil(nA/cols);
+    cv.width=W*devicePixelRatio; cv.height=(rows*11+10)*devicePixelRatio; cv.style.height=(rows*11+10)+'px';
+    ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
+    dots=[];
+    for(let i=0;i<nA;i++){const c=cols-1-(i%cols), r=Math.floor(i/cols);dots.push({x:c*11+8,y:r*11+8,d:i>=nA-nD});}
+  }
+  function draw(upTo){
+    ctx.clearRect(0,0,cv.clientWidth,cv.height);
+    for(let i=0;i<upTo;i++){const d=dots[i];ctx.fillStyle=d.d?'#E9A23B':'#8CCBD9';ctx.beginPath();ctx.arc(d.x,d.y,3.4,0,7);ctx.fill();}
+  }
+  layout();
+  if(reduce) draw(nA); else {const t0=performance.now();(function s(t){const p=Math.min(1,(t-t0)/2200);draw(Math.round(nA*p));if(p<1)requestAnimationFrame(s);})(t0);}
+  addEventListener('resize',()=>{layout();draw(nA);});
+  cv.addEventListener('mousemove',e=>{
+    const r=cv.getBoundingClientRect(), x=e.clientX-r.left, y=e.clientY-r.top;
+    const i=dots.findIndex(d=>Math.abs(d.x-x)<6&&Math.abs(d.y-y)<6);
+    if(i<0){tip.style.display='none';return;}
+    const d=dots[i];
+    tip.textContent=d.d?'כ-50 אנשים שקיבלו הפטר ב-2025':'כ-50 אנשים בהליך פעיל';
+    tip.style.display='block'; tip.style.left=(e.clientX-box.getBoundingClientRect().left+12)+'px'; tip.style.top=(e.clientY-box.getBoundingClientRect().top-30)+'px';
+  });
+  cv.addEventListener('mouseleave',()=>tip.style.display='none');
+})();
+
+/* ---------- live seconds ---------- */
+(function(){const el=document.getElementById('secs');const t0=Date.now();setInterval(()=>{el.textContent=fmt(Math.floor((Date.now()-t0)/1000));},1000);})();
+
+/* ---------- journey ---------- */
+const stages=[
+  {n:'16,698',t:'בקשות של יחידים הוגשו ב-2025',p:'62% מהמבקשים מיוצגים על ידי עורך דין פרטי, 38% על ידי הסיוע המשפטי. 322 ביקשו פטור מאגרה, 238 קיבלו.'},
+  {n:'15,113',t:'צווי פתיחת הליכים נתן הממונה',p:'עם הצו נקבע תשלום חודשי לפי אמות מידה פומביות, ומתמנה נאמן. 822 בקשות נדחו.'},
+  {n:'9 חודשים',t:'לבדיקה מעמיקה של הנאמן',p:'הנאמן בודק נכסים, הכנסות והתנהלות, ותביעות החוב מתבררות. ב-2025 הוגשו 145,026 תביעות חוב בהליכי יחידים.'},
+  {n:'10,114',t:'צווי שיקום כלכלי ניתנו',p:'הצו קובע תוכנית פירעון ותקופת תשלומים. 2,299 מהחייבים הופנו להכשרה כלכלית – פי שלושה מ-2023.'},
+  {n:'8,665',t:'קיבלו הפטר ב-2025',p:'הפטר הוא סוף ההליך והתחלה חדשה: החובות נמחקים והאדם חוזר למשק כאזרח כלכלי מלא. לצדם, 6,524 הליכים בוטלו.'}
+];
+const sd=document.getElementById('stage-detail');
+function showStage(i){sd.innerHTML=`<span class="num">${stages[i].n}</span><div><strong style="color:var(--ink)">${stages[i].t}</strong><p>${stages[i].p}</p></div>`;
+  document.querySelectorAll('.stage').forEach(b=>b.setAttribute('aria-expanded',b.dataset.i==i));}
+document.getElementById('journey-steps').addEventListener('click',e=>{const b=e.target.closest('.stage');if(b)showStage(+b.dataset.i);});
+showStage(0);
+
+/* ---------- charts ---------- */
+Chart.defaults.font.family='Heebo, system-ui, sans-serif';
+Chart.defaults.color='#5A7580';
+const teal='#1C8BA3', ink='#0A3D4E', soft='#8CCBD9', amber='#E9A23B', grey='#C9DEE4';
+const rtlOpts={plugins:{legend:{rtl:true,textDirection:'rtl',position:'bottom'},tooltip:{rtl:true,textDirection:'rtl'}},maintainAspectRatio:false};
+const yrs=['2023','2024','2025'];
+const mk=(id,cfg)=>new Chart(document.getElementById(id),cfg);
+
+mk('c1',{type:'line',data:{labels:yrs,datasets:[
+  {label:'בקשות לצו',data:[20019,20309,22706],borderColor:ink,backgroundColor:ink,tension:.3,pointRadius:5},
+  {label:'צווים שניתנו',data:[14499,12747,14875],borderColor:teal,backgroundColor:teal,tension:.3,pointRadius:5}]},
+  options:{...rtlOpts,scales:{y:{beginAtZero:true}}}});
+
+mk('c2',{type:'bar',data:{labels:yrs,datasets:[
+  {label:'הפטר',data:[8720,8806,8665],backgroundColor:amber},
+  {label:'ביטול',data:[6013,6929,6524],backgroundColor:grey}]},
+  options:{...rtlOpts,scales:{x:{stacked:true},y:{stacked:true,beginAtZero:true}}}});
+
+mk('c3',{type:'bar',data:{labels:['עד 1 מ׳','1–2','2–3','3–4','4–5','5–6','6–7','7–8','8–9','9–10','מעל 10 מ׳'],
+  datasets:[{label:'בקשות',data:[14958,1901,574,261,153,92,77,49,30,25,200],backgroundColor:c=>c.dataIndex===0?ink:teal}]},
+  options:{...rtlOpts,plugins:{...rtlOpts.plugins,legend:{display:false}},scales:{y:{type:'logarithmic',title:{display:true,text:'סולם לוגריתמי'}}}}});
+
+mk('c4',{type:'bar',data:{labels:yrs,datasets:[{label:'הליכים פעילים',data:[9578,9825,7854],backgroundColor:[soft,soft,ink]}]},
+  options:{...rtlOpts,plugins:{...rtlOpts.plugins,legend:{display:false}},scales:{y:{beginAtZero:true}}}});
+
+mk('c5',{type:'bar',data:{labels:yrs,datasets:[
+  {label:'פירוק',data:[853,1346,883],backgroundColor:grey},
+  {label:'הפעלה לשיקום',data:[43,95,37],backgroundColor:amber}]},
+  options:{...rtlOpts,scales:{y:{beginAtZero:true}}}});
+
+mk('c6',{type:'line',data:{labels:['2022','2023','2024','2025'],datasets:[
+  {label:'כספי חייבים יחידים',data:[2.879,3.113,3.366,3.892],borderColor:ink,backgroundColor:'rgba(10,61,78,.12)',fill:true,tension:.3},
+  {label:'כספי תאגידים',data:[.493,.532,.485,.556],borderColor:teal,backgroundColor:'rgba(28,139,163,.12)',fill:true,tension:.3}]},
+  options:{...rtlOpts,scales:{y:{beginAtZero:true,ticks:{callback:v=>v+' מיליארד'}}}}});
+
+mk('c7',{type:'doughnut',data:{labels:['יחידים – 24.3 מיליארד ₪','תאגידים – 21.6 מיליארד ₪'],datasets:[{data:[24.26,21.62],backgroundColor:[ink,teal],borderWidth:0}]},
+  options:{...rtlOpts,cutout:'62%'}});
+
+mk('c8',{type:'bar',data:{labels:['ינו','פבר','מרץ','אפר','מאי','יוני','יולי','אוג','ספט','אוק','נוב','דצמ'],
+  datasets:[{label:'שיחות',data:[4857,4175,4020,3079,4282,3709,5610,4324,3972,3080,4532,4949],backgroundColor:c=>c.dataIndex===6?amber:teal}]},
+  options:{...rtlOpts,plugins:{...rtlOpts.plugins,legend:{display:false}},scales:{y:{beginAtZero:true}}}});
+
+document.querySelector('.tabs').addEventListener('click',e=>{
+  const b=e.target.closest('[role=tab]');if(!b)return;
+  document.querySelectorAll('[role=tab]').forEach(t=>t.setAttribute('aria-selected',t===b));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id===b.dataset.p));
+});
+
+/* ---------- districts ---------- */
+const D=[
+  {n:'חיפה והצפון',a:'פל-ים 15א׳, קריית הממשלה, חיפה',active:21109,req:10204,orders:6417,disch:2890,cancel:3556,div:368.1,corp:1585,trustees:60},
+  {n:'תל אביב והמרכז',a:'השלושה 2, תל אביב',active:18940,req:6258,orders:4249,disch:3385,cancel:1418,div:315.6,corp:4626,trustees:30},
+  {n:'באר שבע והדרום',a:'התקווה 4, קרית הממשלה, באר שבע',active:9805,req:3835,orders:2603,disch:1520,cancel:1026,div:169.1,corp:430,trustees:31},
+  {n:'ירושלים',a:'כנפי נשרים 15, בית התאומים, ירושלים',active:7024,req:2409,orders:1606,disch:870,cancel:542,div:89.9,corp:1213,trustees:19}
+];
+const TOT={active:56878,req:22706,orders:14875,disch:8665,cancel:6524,div:942.7,corp:7854};
+const dl=document.getElementById('dist-list'), dc=document.getElementById('dist-card');
+D.forEach((d,i)=>{const b=document.createElement('button');b.innerHTML=`<span>${d.n}</span><span class="share">${Math.round(d.active/TOT.active*100)}% מההליכים</span>`;b.addEventListener('click',()=>showDist(i));dl.appendChild(b);});
+function kpi(label,val,tot,fmtv){return `<div><span class="num">${fmtv||fmt(val)}</span><small>${label} · ${Math.round(val/tot*100)}% מהארץ</small><div class="bar"><i data-w="${val/tot*100}"></i></div></div>`;}
+function showDist(i){const d=D[i];
+  dl.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+  const rate=Math.round(d.disch/(d.disch+d.cancel)*100);
+  dc.innerHTML=`<h3>${d.n}</h3><div class="addr">${d.a}</div><div class="kpis">
+    ${kpi('הליכי יחידים פעילים',d.active,TOT.active)}
+    ${kpi('בקשות לצו ב-2025',d.req,TOT.req)}
+    ${kpi('צווי פתיחה שניתנו',d.orders,TOT.orders)}
+    ${kpi('צווי הפטר',d.disch,TOT.disch)}
+    ${kpi('דיבידנד לנושים (מ׳ ₪)',d.div,TOT.div,d.div.toFixed(1))}
+    ${kpi('הליכי תאגידים פעילים',d.corp,TOT.corp)}
+  </div><p style="margin:22px 0 0;color:var(--muted)">מתוך ההליכים שנסגרו במחוז ב-2025, <strong style="color:var(--ink)">${rate}%</strong> הסתיימו בהפטר. ${d.trustees} נאמנים מטפלים בתיקי היחידים במחוז.</p>`;
+  requestAnimationFrame(()=>dc.querySelectorAll('.bar i').forEach(b=>b.style.width=b.dataset.w+'%'));
+}
+showDist(0);
+
+/* ---------- quiz ---------- */
+const Q=[
+  {q:'כמה הליכים של יחידים פעילים אצל הממונה?',ctx:'הזיזו את הסליידר לניחוש',min:5000,max:120000,step:1000,ans:56878,unit:''},
+  {q:'איזה אחוז מהבקשות ב-2025 היו על חוב של עד מיליון ₪?',ctx:'חובות מוצהרים בבקשות של יחידים',min:0,max:100,step:1,ans:83,unit:'%'},
+  {q:'כמה שיחות נכנסו למוקד 5067* ביולי, החודש העמוס ביותר?',ctx:'',min:1000,max:9000,step:100,ans:5610,unit:''},
+  {q:'תוך כמה ימים מטופלת היום הוראת תשלום?',ctx:'לפני המהפכה זה לקח כ-180 יום',min:1,max:180,step:1,ans:14,unit:' ימים'},
+  {q:'כמה תיקי תאגידים בית המשפט הורה להפעיל לשם שיקום (ולא לפרק)?',ctx:'לעומת 883 צווי פירוק',min:0,max:300,step:1,ans:37,unit:''}
+];
+let qi=0, score=0;
+const qt=document.getElementById('q-text'),qc=document.getElementById('q-ctx'),qr=document.getElementById('q-range'),qv=document.getElementById('q-val'),qb=document.getElementById('q-btn'),qres=document.getElementById('q-res'),qs=document.getElementById('q-score');
+function loadQ(){const q=Q[qi];qt.textContent=`${qi+1}/${Q.length} · ${q.q}`;qc.textContent=q.ctx;qr.min=q.min;qr.max=q.max;qr.step=q.step;qr.value=Math.round((q.min+q.max)/2/q.step)*q.step;qv.textContent=fmt(+qr.value)+q.unit;qres.classList.remove('on');qb.textContent='בדקו';qb.dataset.mode='check';}
+qr.addEventListener('input',()=>qv.textContent=fmt(+qr.value)+Q[qi].unit);
+qb.addEventListener('click',()=>{
+  if(qb.dataset.mode==='check'){const q=Q[qi],g=+qr.value,err=Math.abs(g-q.ans)/(q.max-q.min);const pts=err<.05?3:err<.15?2:err<.3?1:0;score+=pts;
+    qres.innerHTML=`<span class="num">${fmt(q.ans)}${q.unit}</span><div>${pts===3?'מדויק להפליא.':pts===2?'קרוב מאוד.':pts===1?'בכיוון.':'רחוק – אבל עכשיו תדעו.'} ${pts} נקודות.</div>`;qres.classList.add('on');
+    qs.textContent=`ניקוד: ${score} מתוך ${(qi+1)*3}`;qb.textContent=qi<Q.length-1?'לשאלה הבאה':'שחקו שוב';qb.dataset.mode='next';}
+  else{if(qi<Q.length-1){qi++;}else{qi=0;score=0;qs.textContent='';}loadQ();}
+});
+loadQ();
+
+/* ---------- simulator ---------- */
+document.getElementById('s-btn').addEventListener('click',()=>{
+  const who=document.getElementById('s-who').value, debt=+document.getElementById('s-debt').value||0, dist=document.getElementById('s-dist').value;
+  const d=D.find(x=>x.n===dist);
+  const bucket=debt<=1e6?'עד מיליון ₪ – כמו 83% מהבקשות':debt<=2e6?'1–2 מיליון ₪ – כמו 1,901 בקשות השנה':debt<=1e7?'2–10 מיליון ₪ – כ-1,260 בקשות השנה':'מעל 10 מיליון ₪ – 200 בקשות השנה';
+  let html='';
+  if(who==='debtor'){
+    html=`<strong>מסלול יחיד · ${dist}</strong><p style="margin:6px 0 0;color:var(--muted)">חוב ${bucket}. במחוז שלכם הוגשו ${fmt(d.req)} בקשות ב-2025 וניתנו ${fmt(d.orders)} צווי פתיחה.</p>
+    <div class="path"><span>הגשת בקשה (לבד או עם הסיוע המשפטי)</span><span>צו פתיחת הליכים תוך ~30 יום</span><span>תשלום חודשי לפי אמות מידה</span><span>בדיקת נאמן – 9 חודשים</span><span>צו שיקום כלכלי + הכשרה כלכלית</span><span class="gold">הפטר – בדרך כלל תוך 3 שנים</span></div>
+    <p style="margin:12px 0 0;font-size:14px;color:var(--muted)">חלופה: תיקון מס׳ 9 לחוק (ינואר 2026) מאפשר הסדר חוב בלי להיכנס להליך חדלות פירעון. ב-2025 הוגשו 1,044 בקשות להסדר חוב.</p>`;
+  } else if(who==='creditor'){
+    html=`<strong>מסלול נושה · ${dist}</strong><p style="margin:6px 0 0;color:var(--muted)">ב-2025 הוגשו 499 בקשות נושה לצו פתיחת הליכים, ו-145,026 תביעות חוב בהליכי יחידים. במחוז שלכם חולקו ${d.div} מיליון ₪ לנושים.</p>
+    <div class="path"><span>הגשת תביעת חוב לנאמן</span><span>בירור התביעה</span><span>הכרעה</span><span class="gold">דיבידנד – בהעברה ישירה מהממונה, תוך 14 יום</span></div>`;
+  } else {
+    html=`<strong>מסלול תאגיד · ${dist}</strong><p style="margin:6px 0 0;color:var(--muted)">חוב ${bucket}. ב-2025 הוגשו 1,058 בקשות תאגיד לצו פתיחה; במחוז שלכם פעילים ${fmt(d.corp)} הליכי תאגידים.</p>
+    <div class="path"><span>בקשה לבית המשפט</span><span>עמדת הממונה והמלצה על נאמן</span><span>צו פתיחת הליכים (922 ב-2025)</span><span>הכרעה: פירוק (883) או הפעלה לשיקום (37)</span><span class="gold">הסדר חוב לפי סעיף 350 – חלופה ללא צו</span></div>`;
+  }
+  const out=document.getElementById('s-out');out.innerHTML=html;out.classList.add('on');
+});
+
+/* ---------- people grid ---------- */
+(function(){const g=document.getElementById('pgrid');let h='';for(let i=0;i<243;i++){h+=`<i class="${i<75?'m':i>=220?'open':''}"></i>`;}g.innerHTML=h;})();
+
+/* ---------- poll (in-page only) ---------- */
+(function(){
+  const opts=['זמני טיפול לפי מחוז','סיפורים של אנשים אחרי הפטר','נתונים על נאמנים','השוואה בינלאומית'];
+  const votes=[12,31,9,17]; const el=document.getElementById('poll'); let voted=false;
+  function render(){const tot=votes.reduce((a,b)=>a+b,0);el.innerHTML=opts.map((o,i)=>`<button class="btn sec" style="display:block;width:100%;text-align:right;margin-bottom:8px;position:relative;overflow:hidden" data-i="${i}" ${voted?'disabled':''}><span style="position:absolute;inset:0;width:${voted?Math.round(votes[i]/tot*100):0}%;background:var(--mist);transition:width .5s;right:0"></span><span style="position:relative">${o}${voted?` · ${Math.round(votes[i]/tot*100)}%`:''}</span></button>`).join('');}
+  el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||voted)return;votes[+b.dataset.i]++;voted=true;render();});
+  render();
+})();
+
+/* ---------- share ---------- */
+const toast=m=>{const t=document.getElementById('toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',2200);};
+const copy=s=>navigator.clipboard?navigator.clipboard.writeText(s).then(()=>toast('הועתק')):toast('ההעתקה לא נתמכת בדפדפן זה');
+document.getElementById('share-copy').addEventListener('click',()=>copy(location.href));
+document.getElementById('share-num').addEventListener('click',()=>copy('ב-2025 קיבלו 8,665 אנשים הפטר מחובותיהם, ו-990 מיליון ₪ חזרו לנושים. סיכום הממונה על הליכי חדלות פירעון: '+location.href));
+document.getElementById('share-wa').addEventListener('click',()=>open('https://wa.me/?text='+encodeURIComponent('ב-2025 קיבלו 8,665 אנשים הפטר מחובותיהם. סיכום הממונה על הליכי חדלות פירעון: '+location.href),'_blank'));
+</script>
+</body>
+</html>
